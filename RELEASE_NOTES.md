@@ -1,5 +1,14 @@
 # Release Notes
 
+## v1.2.35
+GH#1336 — bind the `source_items` slot on the `dedup-and-merge` step, which could not run.
+
+The step read `{{step.context.source_items}}` and the workflow supplied nothing, so the slot was unbound and the step failed rather than degrading — K-073 revoked the `default_from_previous` fallback that used to supply it silently.
+
+It now binds **Citation Extraction**, the step immediately before it, which is exactly what the positional fallback resolved to. **So this restores the behaviour the step always had**, stated explicitly rather than inferred from position: a reorder can no longer feed it the wrong artefact.
+
+Why it was missed: the pin for this dependency was advanced to the version that requires the binding in the same change that did not add it. The two halves of that migration were done by different passes, and nothing checked the pair (GH#1339).
+
 ## v1.2.34
 GH#1100 consumer wave batch 6 — declare the data flow these steps were resolving positionally. 6 binding(s) added.
 

@@ -3,7 +3,7 @@ id: "745f9aa7-c276-40f4-a98c-b336896a0ff0"
 name: "literature-review-pipeline"
 display_name: "Literature Review Pipeline"
 description: "Search, summarize, synthesize, and write a literature review"
-version: "1.2.34"
+version: "1.2.35"
 engine: ">=0.1.0"
 
 # --- Attribution ---
@@ -137,7 +137,7 @@ contents:
 
 security:
   status: "pass"
-  scanned_at: "2026-10-30T08:37:02.607Z"
+  scanned_at: "2026-11-28T10:49:18.604Z"
   scanner_version: "3.3.0"
   syntactic: "pass"
   structural: "pass"

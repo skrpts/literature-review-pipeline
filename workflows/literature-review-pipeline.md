@@ -88,6 +88,10 @@ execution:
     prompt: "dedup-and-merge"
     step_type: "synthesis"
     output: { name: "merged_sources", type: "text" }
+    bindings:
+      source_items:
+        from_step: "Citation Extraction"
+        field: output
   - skill: "gap-analysis"
     prompt: "identify-research-gaps"
     step_type: "synthesis"
